@@ -28,9 +28,9 @@ function settings() {
 
 function makeButton() {
   const button = document.createElement('div');
-  button.className = `mes_button ${BUTTON_CLASS} fa-solid fa-code`;
-  button.title = '동적 패널 코드 복사';
-  button.setAttribute('aria-label', '동적 패널 코드 복사');
+  button.className = `mes_button ${BUTTON_CLASS} fa-solid fa-spoon`;
+  button.title = '동적 패널 코드 퍼담기';
+  button.setAttribute('aria-label', '동적 패널 코드 퍼담기');
   button.setAttribute('role', 'button');
   button.setAttribute('tabindex', '0');
   return button;
@@ -80,7 +80,7 @@ async function writeClipboard(text) {
       await navigator.clipboard.writeText(text);
       return;
     } catch (error) {
-      console.warn('[Dynamic Panel Copy] Clipboard API failed; trying legacy copy.', error);
+      console.warn('[Scoop Dynamic Panel] Clipboard API failed; trying legacy copy.', error);
     }
   }
 
@@ -107,17 +107,17 @@ async function copyPanelFromButton(button) {
   const result = extractDynamicPanelSource(rawMessage);
 
   if (!result.found) {
-    notify('warning', '복사할 동적 패널 코드를 찾지 못했습니다.');
+    notify('warning', '퍼담을 동적 패널 코드를 찾지 못했습니다.');
     return;
   }
 
   try {
     await writeClipboard(result.text);
     const suffix = result.fragments.length > 1 ? ` (${result.fragments.length}개)` : '';
-    notify('success', `동적 패널 코드를 복사했습니다.${suffix}`);
+    notify('success', `동적 패널 코드를 퍼담았습니다!${suffix}`);
   } catch (error) {
-    console.error('[Dynamic Panel Copy] Clipboard error:', error);
-    notify('error', '클립보드 복사에 실패했습니다.');
+    console.error('[Scoop Dynamic Panel] Clipboard error:', error);
+    notify('error', '동적 패널 코드를 퍼담지 못했습니다.');
   }
 }
 
@@ -148,15 +148,15 @@ function injectSettings() {
   wrapper.innerHTML = `
     <div class="inline-drawer">
       <div class="inline-drawer-toggle inline-drawer-header">
-        <b>Dynamic Panel Copy</b>
+        <b>🥄 Scoop Dynamic Panel</b>
         <div class="inline-drawer-icon fa-solid fa-circle-chevron-down down"></div>
       </div>
       <div class="inline-drawer-content">
         <label class="checkbox_label" for="dynamic_panel_copy_enabled">
           <input id="dynamic_panel_copy_enabled" type="checkbox">
-          <span>메시지 액션에 동적 패널 복사 버튼 표시</span>
+          <span>메시지 액션에 동적 패널 퍼담기 버튼 표시</span>
         </label>
-        <small>일반 채팅 내용은 제외하고 동적 패널의 HTML/CSS 원문만 복사합니다.</small>
+        <small>일반 채팅 내용은 제외하고 동적 패널의 HTML/CSS 원문만 클립보드에 퍼담습니다.</small>
       </div>
     </div>`;
 
@@ -190,7 +190,7 @@ async function init() {
   document.addEventListener('keydown', handleButtonKeydown);
   startObserver();
   scheduleRefresh();
-  console.info('[Dynamic Panel Copy] Initialized');
+  console.info('[Scoop Dynamic Panel] Initialized');
 }
 
 jQuery(() => {

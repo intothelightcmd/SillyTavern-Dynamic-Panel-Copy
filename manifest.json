@@ -1,0 +1,13 @@
+{
+  "display_name": "Dynamic Panel Copy",
+  "loading_order": 10,
+  "requires": [],
+  "optional": [],
+  "dependencies": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Eugene",
+  "version": "0.1.0",
+  "homePage": "https://github.com/intothelightcmd/SillyTavern-Dynamic-Panel-Copy",
+  "auto_update": true
+}

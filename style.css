@@ -1,0 +1,14 @@
+.dynamic-panel-copy-button[hidden] {
+  display: none !important;
+}
+
+.dynamic-panel-copy-button {
+  color: currentColor;
+}
+
+.dynamic-panel-copy-settings small {
+  display: block;
+  margin-top: 6px;
+  opacity: 0.75;
+  line-height: 1.35;
+}

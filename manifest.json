@@ -1,5 +1,5 @@
 {
-  "display_name": "Dynamic Panel Copy",
+  "display_name": "🥄 Scoop Dynamic Panel",
   "loading_order": 10,
   "requires": [],
   "optional": [],
@@ -7,7 +7,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "Eugene",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "homePage": "https://github.com/intothelightcmd/SillyTavern-Dynamic-Panel-Copy",
   "auto_update": true
 }
